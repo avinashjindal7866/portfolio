@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avinash Jindal — Software Engineer · Mobile, Real-Time & AI Tooling</title>
+<meta name="description" content="Avinash Jindal is a Software Engineer at Paytm Money building Flutter, Android, Go and React Native systems for millions of users, and an AI enthusiast who builds automation agents and open-source developer tools.">
+<meta property="og:title" content="Avinash Jindal — Software Engineer">
+<meta property="og:description" content="Mobile, real-time systems and AI developer tooling. Paytm Money. Creator of colabterm.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0f17'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='%237cf2c4'>AJ</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090e; --bg2:#0c1018; --card:#0f141e; --line:#1c2433; --line2:#273246;
+  --text:#e7ecf3; --muted:#93a0b4; --dim:#64708a;
+  --accent:#7cf2c4; --accent2:#7aa8ff; --accent3:#c49bff;
+  --radius:16px; --max:1120px;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#04110b}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* background glow */
+.bg-grid{position:fixed;inset:0;z-index:-2;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.35}
+.bg-glow{position:fixed;z-index:-1;width:900px;height:900px;border-radius:50%;filter:blur(140px);opacity:.16;pointer-events:none}
+.g1{background:var(--accent);top:-420px;left:-200px}
+.g2{background:var(--accent2);top:-300px;right:-350px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(160%) blur(14px);background:rgba(7,9,14,.72);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-family:var(--mono);font-weight:500;font-size:15px;display:flex;align-items:center;gap:10px}
+.logo b{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04110b;font-family:Inter;font-weight:800;font-size:13px}
+.nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{font-size:14px;font-weight:600;padding:8px 16px;border-radius:10px;border:1px solid var(--line2);transition:.2s}
+.nav-cta:hover{border-color:var(--accent);color:var(--accent)}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:22px;cursor:pointer}
+
+/* hero */
+.hero{padding:96px 0 72px}
+.badge{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);padding:6px 14px 6px 8px;border:1px solid var(--line2);border-radius:999px;background:rgba(15,20,30,.6)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(124,242,196,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(124,242,196,0)}}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:26px 0 22px}
+.grad{background:linear-gradient(100deg,var(--accent) 0%,var(--accent2) 50%,var(--accent3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:720px}
+.lead strong{color:var(--text);font-weight:600}
+.role-line{font-family:var(--mono);font-size:15px;color:var(--accent);margin-top:22px;min-height:24px}
+.role-line .cursor{display:inline-block;width:9px;height:18px;background:var(--accent);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:.2s}
+.btn-p{background:var(--text);color:var(--bg)}
+.btn-p:hover{background:var(--accent);transform:translateY(-2px)}
+.btn-s{border:1px solid var(--line2);color:var(--text)}
+.btn-s:hover{border-color:var(--text);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:72px}
+.stat{background:var(--bg2);padding:26px 24px}
+.stat .n{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.stat .l{font-size:13px;color:var(--muted);margin-top:2px}
+
+/* sections */
+section{padding:96px 0}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.03em;line-height:1.12;font-weight:800;max-width:760px}
+.sub{color:var(--muted);font-size:17px;max-width:680px;margin-top:14px}
+
+.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--card);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--line2)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:48px}
+.about-text p{color:var(--muted);font-size:17px;margin-bottom:18px}
+.about-text p strong{color:var(--text);font-weight:600}
+.focus{padding:28px}
+.focus h3{font-size:15px;margin-bottom:18px;color:var(--muted);font-weight:500}
+.focus li{list-style:none;display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.focus li:first-of-type{border-top:0;padding-top:0}
+.focus .ic{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:rgba(124,242,196,.08);border:1px solid rgba(124,242,196,.2)}
+.focus b{display:block;font-size:15px}
+.focus span{font-size:14px;color:var(--muted)}
+
+/* experience */
+.timeline{margin-top:52px;position:relative}
+.job{display:grid;grid-template-columns:220px 1fr;gap:36px;padding:34px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job-meta .date{font-family:var(--mono);font-size:13px;color:var(--dim)}
+.job-meta .co{font-size:20px;font-weight:700;margin-top:6px;letter-spacing:-.01em}
+.job-meta .loc{font-size:14px;color:var(--muted)}
+.now{display:inline-block;margin-top:10px;font-size:12px;font-family:var(--mono);color:var(--accent);padding:3px 10px;border-radius:999px;border:1px solid rgba(124,242,196,.3);background:rgba(124,242,196,.06)}
+.job-body h3{font-size:19px;font-weight:600;margin-bottom:14px}
+.job-body ul{list-style:none}
+.job-body li{position:relative;padding-left:22px;color:var(--muted);margin-bottom:10px;font-size:15.5px}
+.job-body li::before{content:"";position:absolute;left:2px;top:10px;width:7px;height:7px;border-radius:2px;background:var(--line2);transform:rotate(45deg)}
+.job-body li strong{color:var(--text);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:7px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+
+/* open source feature */
+.oss{margin-top:52px;display:grid;grid-template-columns:1fr 1.1fr;overflow:hidden}
+.oss-info{padding:44px}
+.oss-label{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-family:var(--mono);color:var(--accent3);padding:4px 12px;border-radius:999px;border:1px solid rgba(196,155,255,.3);background:rgba(196,155,255,.06)}
+.oss-info h3{font-size:36px;letter-spacing:-.03em;margin:18px 0 10px;font-family:var(--mono);font-weight:500}
+.oss-info p{color:var(--muted);font-size:16px}
+.oss-feat{margin:24px 0 28px;display:grid;gap:12px}
+.oss-feat div{display:flex;gap:12px;font-size:15px;color:var(--muted)}
+.oss-feat div::before{content:"→";color:var(--accent);font-family:var(--mono)}
+.oss-feat strong{color:var(--text);font-weight:600}
+.install{font-family:var(--mono);font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:22px;color:var(--text);overflow-x:auto;white-space:nowrap}
+.install span{color:var(--dim)}
+.copy{flex:none;background:var(--card);border:1px solid var(--line2);color:var(--muted);font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:6px;cursor:pointer}
+.copy:hover{color:var(--accent);border-color:var(--accent)}
+
+.term{background:#05070b;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:420px}
+.term-bar{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#2a3344}
+.term-bar i:nth-child(1){background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+.term-bar span{margin-left:10px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.term-body{padding:20px;font-family:var(--mono);font-size:13px;line-height:1.85;color:#c9d4e5;flex:1;white-space:pre-wrap}
+.c-p{color:var(--accent)}.c-d{color:var(--dim)}.c-b{color:var(--accent2)}.c-v{color:var(--accent3)}.c-y{color:#febc2e}
+
+/* projects */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:52px}
+.proj{padding:30px;display:flex;flex-direction:column}
+.proj:hover{transform:translateY(-4px)}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.proj-ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--bg2);border:1px solid var(--line2)}
+.proj-yr{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.proj h3{font-size:21px;letter-spacing:-.015em;margin-bottom:8px}
+.proj p{color:var(--muted);font-size:15px;flex:1}
+.metric{display:inline-flex;align-self:flex-start;margin-top:18px;font-size:13px;font-weight:600;color:var(--accent);background:rgba(124,242,196,.07);border:1px solid rgba(124,242,196,.2);padding:5px 12px;border-radius:8px}
+
+/* ai section */
+.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.ai-card{padding:28px}
+.ai-card .k{font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:14px}
+.ai-card h3{font-size:18px;margin-bottom:8px}
+.ai-card p{font-size:14.5px;color:var(--muted)}
+.tools-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.tool{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px}
+.tool small{font-weight:400;color:var(--muted);font-size:13px}
+.tool i{width:10px;height:10px;border-radius:3px}
+.flow{margin-top:20px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.step{flex:1;min-width:130px;text-align:center}
+.step b{display:block;font-size:15px}
+.step span{font-size:13px;color:var(--muted)}
+.step .num{font-family:var(--mono);font-size:12px;color:var(--accent);display:block;margin-bottom:6px}
+.arrow{color:var(--line2);font-size:20px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.sk{padding:26px}
+.sk h3{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.sk h3::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--accent)}
+.sk .tags{margin-top:0}
+.sk .tag{font-size:12.5px;color:var(--text)}
+
+/* achievements */
+.ach{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.ach .card{padding:28px}
+.ach .yr{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.ach h3{font-size:17px;margin:10px 0 8px}
+.ach p{font-size:14.5px;color:var(--muted)}
+
+/* contact */
+.contact{text-align:center;padding:80px 40px;margin-top:20px;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:-1px;background:radial-gradient(600px 240px at 50% 0%,rgba(124,242,196,.14),transparent 70%);pointer-events:none}
+.contact h2{margin:0 auto}
+.contact .sub{margin:16px auto 0}
+.contact .ctas{justify-content:center}
+
+footer{padding:40px 0;border-top:1px solid var(--line);margin-top:96px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a:hover{color:var(--text)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.dot,.cursor{animation:none}}
+
+/* responsive */
+@media (max-width:960px){
+  .about-grid,.oss{grid-template-columns:1fr}
+  .term{border-left:0;border-top:1px solid var(--line);min-height:360px}
+  .ai-grid,.skills,.ach{grid-template-columns:1fr 1fr}
+  .job{grid-template-columns:1fr;gap:14px}
+}
+@media (max-width:720px){
+  .nav-links,.nav-cta{display:none}
+  .burger{display:block}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:66px;left:0;right:0;background:var(--bg);padding:20px 24px;border-bottom:1px solid var(--line);gap:18px}
+  .stats{grid-template-columns:1fr 1fr}
+  .proj-grid,.ai-grid,.skills,.ach{grid-template-columns:1fr}
+  .oss-info{padding:28px}
+  .hero{padding-top:64px}
+  section{padding:72px 0}
+  .arrow{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo"><b>AJ</b>avinash.jindal</a>
+    <div class="nav-links" id="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#open-source">Open Source</a>
+      <a href="#projects">Projects</a>
+      <a href="#ai">AI &amp; Automation</a>
+      <a href="#skills">Skills</a>
+    </div>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div class="badge reveal"><span class="dot"></span>Software Engineer at Paytm Money · Bengaluru, India</div>
+  <h1 class="reveal">I build fast mobile apps,<br>real-time systems &amp; <span class="grad">AI agents</span>.</h1>
+  <p class="lead reveal">Software Engineer with <strong>4+ years</strong> of experience shipping products used by <strong>millions</strong>. I work across <strong>Flutter, Android, React Native and Go</strong> on Paytm Money's real-money trading platform, and I build AI tools and automation agents that do the repetitive work for me.</p>
+  <div class="role-line reveal" aria-hidden="true"><span id="typed"></span><span class="cursor"></span></div>
+  <div class="ctas reveal">
+    <a href="#projects" class="btn btn-p">View my work
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="https://github.com/avinashjindal7866" target="_blank" rel="noopener" class="btn btn-s">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
+    <a href="https://www.linkedin.com/in/avinash-jindal-25b717189" target="_blank" rel="noopener" class="btn btn-s">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</a>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><div class="n" data-count="4" data-suffix="+">4+</div><div class="l">Years shipping production apps</div></div>
+    <div class="stat"><div class="n">Millions</div><div class="l">Users on platforms I build</div></div>
+    <div class="stat"><div class="n" data-count="29">29</div><div class="l">Modules in the Android monorepo I work across</div></div>
+    <div class="stat"><div class="n" data-count="5" data-suffix="+ hrs">5+ hrs</div><div class="l">Saved per week by my AI tools</div></div>
+  </div>
+</header>
+
+<main>
+<section id="about" class="wrap">
+  <div class="eyebrow reveal">01 — About</div>
+  <h2 class="reveal">An engineer who owns the work from design doc to production.</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a Software Engineer at <strong>Paytm Money</strong>, where I work on a real-money trading platform used by millions of investors. My day-to-day spans <strong>Flutter and native Android (Kotlin/Java)</strong>, <strong>React Native</strong> features, and backend services in <strong>Go</strong>, along with the real-time market-data systems that keep prices moving on screen.</p>
+      <p>I led the move of our Flutter layer from a multi-engine to a <strong>single-engine architecture</strong>, and I own the <strong>live market-data broadcast system</strong> that streams ticks to the app during peak market hours.</p>
+      <p>I'm also deeply into AI. I use <strong>Claude, Cursor and Grok</strong> every day, and I build my own <strong>automation agents and developer tools</strong>, including the open-source <strong>colabterm</strong>, so that I spend my time on the hard problems instead of the repetitive ones.</p>
+    </div>
+    <div class="card focus reveal">
+      <h3>What I focus on</h3>
+      <ul>
+        <li><div class="ic">📱</div><div><b>Mobile architecture</b><span>Flutter, Android, React Native, multi-module apps at scale</span></div></li>
+        <li><div class="ic">⚡</div><div><b>Real-time systems</b><span>WebSockets, binary protocols, throttling and backpressure</span></div></li>
+        <li><div class="ic">🐹</div><div><b>Backend services</b><span>Go, Node.js, FastAPI, REST and streaming APIs</span></div></li>
+        <li><div class="ic">🤖</div><div><b>AI tools &amp; agents</b><span>RAG, LLM agents, MCP, evaluation and automation</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="wrap">
+  <div class="eyebrow reveal">02 — Experience</div>
+  <h2 class="reveal">Where I've worked.</h2>
+  <div class="timeline">
+    <div class="job reveal">
+      <div class="job-meta">
+        <div class="date">Aug 2025 — Present</div>
+        <div class="co">Paytm Money</div>
+        <div class="loc">Bengaluru, India</div>
+        <span class="now">● Current</span>
+      </div>
+      <div class="job-body">
+        <h3>Software Engineer</h3>
+        <ul>
+          <li>Led the migration of Paytm Money's Flutter layer from a <strong>multi-engine to a single-engine architecture</strong>, researching, designing and shipping it to production for <strong>millions of users</strong>.</li>
+          <li>Reduced per-screen memory overhead and Flutter screen launch time by consolidating multiple FlutterEngine instances into one shared engine in the native Android host.</li>
+          <li>Architected and own the <strong>live market-data broadcast system</strong>, streaming real-time prices and ticks with throttling, batching and backpressure so rendering stays smooth during peak market hours.</li>
+          <li>Build features in <strong>React Native</strong> and backend services in <strong>Go</strong> alongside the Flutter and native Android stack.</li>
+          <li>Delivered <strong>5 customer-facing features</strong> end to end: Investment Ideas, Portfolio, Watchlist, Futures &amp; Options and Company Page.</li>
+          <li>Integrated Flutter with the Kotlin/Java host across a <strong>29-module Android monorepo</strong> via platform, method and event channels.</li>
+          <li>Built AI-powered internal tools with Python and LLM APIs, <strong>saving the team 5+ hours per week</strong>, and deployed a RAG pipeline over internal docs to speed up onboarding.</li>
+          <li>Mentor junior and mid-level engineers through code reviews and technical direction.</li>
+        </ul>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">React Native</span><span class="tag">Go</span><span class="tag">WebSocket</span><span class="tag">Python</span><span class="tag">RAG</span></div>
+      </div>
+    </div>
+    <div class="job reveal">
+      <div class="job-meta">
+        <div class="date">Feb 2024 — Aug 2025</div>
+        <div class="co">Solus Security Systems</div>
+        <div class="loc">Bengaluru, India</div>
+      </div>
+      <div class="job-body">
+        <h3>Engineer, Mobile Technologies</h3>
+        <ul>
+          <li>Led Flutter development for security product apps with design and backend teams, <strong>increasing user engagement by 25%</strong>.</li>
+          <li><strong>Cut app load time by 15%</strong> by profiling and fixing startup and rendering bottlenecks.</li>
+          <li>Architected the state-management and API-integration layer adopted across the entire app.</li>
+          <li>Introduced AI-assisted development workflows to the team, reducing time spent on boilerplate and repetitive code.</li>
+          <li>Established unit and widget testing standards from scratch, reducing regressions across releases.</li>
+        </ul>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Bloc</span><span class="tag">Riverpod</span><span class="tag">Testing</span></div>
+      </div>
+    </div>
+    <div class="job reveal">
+      <div class="job-meta">
+        <div class="date">Jul 2022 — Jan 2024</div>
+        <div class="co">Moaisus Global Solutions</div>
+        <div class="loc">Bengaluru, India</div>
+      </div>
+      <div class="job-body">
+        <h3>Associate Software Engineer</h3>
+        <ul>
+          <li>Led front-end sprint planning, task allocation and technical decisions, <strong>improving team velocity by 20%</strong>.</li>
+          <li>Designed a shared component library adopted across <strong>3+ projects</strong>, <strong>reducing code duplication by 30%</strong>.</li>
+          <li>Established the code review process and coding standards the team still follows.</li>
+          <li>Coordinated delivery between front-end, backend and QA teams as the primary point of contact.</li>
+        </ul>
+        <div class="tags"><span class="tag">React.js</span><span class="tag">JavaScript</span><span class="tag">Flutter</span><span class="tag">Leadership</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="open-source" class="wrap">
+  <div class="eyebrow reveal">03 — Open Source</div>
+  <h2 class="reveal">My own open-source tool.</h2>
+  <p class="sub reveal">I built colabterm so my team could pair-program with Claude Code together, without screen sharing.</p>
+  <div class="card oss reveal">
+    <div class="oss-info">
+      <span class="oss-label">★ Open source · MIT License</span>
+      <h3>colabterm</h3>
+      <p>Share one live Claude Code terminal session with your teammates over your office network. The host runs the session; everyone else joins from their own terminal and sees the same screen in real time.</p>
+      <div class="oss-feat">
+        <div><span><strong>Driver handoff:</strong> one person types at a time, and anyone can take over with a key press.</span></div>
+        <div><span><strong>Only the host needs Claude Code</strong> logged in. Viewers just join.</span></div>
+        <div><span><strong>Owner controls:</strong> invite, kick, roles, rotating join codes and a network check.</span></div>
+        <div><span><strong>Built with</strong> TypeScript on Node.js, tested with Vitest, shipped via Homebrew.</span></div>
+      </div>
+      <div class="install"><code><span>$ </span>brew install avinashjindal7866/colabterm/colabterm</code><button class="copy" data-copy="brew install avinashjindal7866/colabterm/colabterm">copy</button></div>
+      <div class="ctas" style="margin-top:0">
+        <a href="https://github.com/avinashjindal7866/colabterm" target="_blank" rel="noopener" class="btn btn-p">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>colabterm — zsh</span></div>
+      <div class="term-body" id="termBody"></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="wrap">
+  <div class="eyebrow reveal">04 — Projects</div>
+  <h2 class="reveal">Things I've built.</h2>
+  <p class="sub reveal">Side projects and hackathon builds, mostly around AI agents, developer tooling and real-time data.</p>
+  <div class="proj-grid">
+    <article class="card proj reveal">
+      <div class="proj-top"><div class="proj-ic">📊</div><span class="proj-yr">2026</span></div>
+      <h3>Fund RAG</h3>
+      <p>A mutual-fund Q&amp;A system over 552 AMFI funds and 2.24M NAV records with inline citations. Hybrid retrieval and intent routing, 201 tests, and zero prompt injections obeyed.</p>
+      <span class="metric">MRR 0.47 → 0.91</span>
+      <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">DuckDB</span><span class="tag">RAG</span></div>
+    </article>
+    <article class="card proj reveal">
+      <div class="proj-top"><div class="proj-ic">🔁</div><span class="proj-yr">2026</span></div>
+      <h3>GreenLoop</h3>
+      <p>An autonomous Android E2E console. It patches specs and mocks in an isolated worktree, re-runs tests on an emulator and LambdaTest, then opens a pull request on its own.</p>
+      <span class="metric">30–60 min fix cycle → 1 click</span>
+      <div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Claude CLI</span><span class="tag">LambdaTest</span></div>
+    </article>
+    <article class="card proj reveal">
+      <div class="proj-top"><div class="proj-ic">🛰️</div><span class="proj-yr">2026</span></div>
+      <h3>AgentWatch</h3>
+      <p>Drop-in observability for AI agents: tracing, token-cost tracking and a cost circuit breaker that reads SigNoz telemetry so agents stop before runaway spend. Built for the Agents of SigNoz hackathon.</p>
+      <span class="metric">~3 lines to integrate</span>
+      <div class="tags"><span class="tag">Python</span><span class="tag">OpenTelemetry</span><span class="tag">SigNoz</span></div>
+    </article>
+    <article class="card proj reveal">
+      <div class="proj-top"><div class="proj-ic">📡</div><span class="proj-yr">2025</span></div>
+      <h3>Mock Broadcast</h3>
+      <p>A market-data simulator that replays production binary packets (auth, subscribe, Trade/OHLC), so the trading app can be tested outside exchange hours.</p>
+      <span class="metric">24/7 testing</span>
+      <div class="tags"><span class="tag">Node.js</span><span class="tag">WebSocket</span><span class="tag">Binary Protocol</span></div>
+    </article>
+    <article class="card proj reveal">
+      <div class="proj-top"><div class="proj-ic">🛍️</div><span class="proj-yr">2023</span></div>
+      <h3>Tvish E-Commerce</h3>
+      <p>An e-commerce app with virtual try-on, payment gateway integration and real-time product sync.</p>
+      <span class="metric">+20% user retention</span>
+      <div class="tags"><span class="tag">Flutter</span><span class="tag">GetX</span><span class="tag">Payments</span></div>
+    </article>
+    <article class="card proj reveal">
+      <div class="proj-top"><div class="proj-ic">🖥️</div><span class="proj-yr">2026</span></div>
+      <h3>colabterm</h3>
+      <p>My open-source CLI for sharing a live Claude Code session across a team on the same network, with driver handoff and owner controls.</p>
+      <span class="metric">Open source · MIT</span>
+      <div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">CLI</span><span class="tag">Homebrew</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="ai" class="wrap">
+  <div class="eyebrow reveal">05 — AI &amp; Automation</div>
+  <h2 class="reveal">AI enthusiast. I automate my own work.</h2>
+  <p class="sub reveal">AI tools are part of how I work every day. When a task repeats, I build an agent for it.</p>
+  <div class="tools-row reveal">
+    <div class="tool"><i style="background:#d97757"></i>Claude <small>Claude Code &amp; API</small></div>
+    <div class="tool"><i style="background:#7aa8ff"></i>Cursor <small>AI-native IDE</small></div>
+    <div class="tool"><i style="background:#e7ecf3"></i>Grok <small>Research &amp; reasoning</small></div>
+    <div class="tool"><i style="background:#7cf2c4"></i>MCP <small>Tool integrations</small></div>
+    <div class="tool"><i style="background:#c49bff"></i>OpenAI API <small>LLM apps</small></div>
+  </div>
+  <div class="ai-grid">
+    <div class="card ai-card reveal"><div class="k">// agents</div><h3>Automation agents</h3><p>Agents that handle my repetitive work end to end: fixing failing tests, opening PRs, triaging issues and running checks while I focus on design.</p></div>
+    <div class="card ai-card reveal"><div class="k">// tooling</div><h3>Developer tools</h3><p>Internal tools built on LLM APIs that save my team 5+ hours a week, plus open-source tools like colabterm for collaborating with AI.</p></div>
+    <div class="card ai-card reveal"><div class="k">// retrieval</div><h3>RAG &amp; evaluation</h3><p>Hybrid retrieval, reranking, golden-set evaluation and prompt-injection defense, measured with real metrics rather than gut feel.</p></div>
+  </div>
+  <div class="card flow reveal">
+    <div class="step"><span class="num">01</span><b>Spot the repeat</b><span>A task I do again and again</span></div><span class="arrow">→</span>
+    <div class="step"><span class="num">02</span><b>Build an agent</b><span>Claude, Cursor, MCP tools</span></div><span class="arrow">→</span>
+    <div class="step"><span class="num">03</span><b>Add guardrails</b><span>Tests, evals, cost limits</span></div><span class="arrow">→</span>
+    <div class="step"><span class="num">04</span><b>Ship &amp; share</b><span>Team tool or open source</span></div>
+  </div>
+</section>
+
+<section id="skills" class="wrap">
+  <div class="eyebrow reveal">06 — Skills</div>
+  <h2 class="reveal">Tech I work with.</h2>
+  <div class="skills">
+    <div class="card sk reveal"><h3>Languages</h3><div class="tags"><span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">Dart</span><span class="tag">Go</span><span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">SQL</span></div></div>
+    <div class="card sk reveal"><h3>Mobile</h3><div class="tags"><span class="tag">Flutter</span><span class="tag">Android SDK</span><span class="tag">Jetpack Compose</span><span class="tag">React Native</span><span class="tag">iOS</span><span class="tag">Platform Channels</span><span class="tag">Multi-module</span></div></div>
+    <div class="card sk reveal"><h3>AI &amp; LLM</h3><div class="tags"><span class="tag">AI Agents</span><span class="tag">RAG</span><span class="tag">MCP</span><span class="tag">LLM Evaluation</span><span class="tag">Prompt Engineering</span><span class="tag">Claude</span><span class="tag">Cursor</span><span class="tag">Grok</span></div></div>
+    <div class="card sk reveal"><h3>Real-time &amp; Backend</h3><div class="tags"><span class="tag">Go</span><span class="tag">WebSocket</span><span class="tag">Binary Protocols</span><span class="tag">FastAPI</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">REST</span><span class="tag">OAuth 2.0</span></div></div>
+    <div class="card sk reveal"><h3>Architecture</h3><div class="tags"><span class="tag">MVVM</span><span class="tag">Clean Architecture</span><span class="tag">SOLID</span><span class="tag">DI</span><span class="tag">Bloc</span><span class="tag">Riverpod</span><span class="tag">GetX</span></div></div>
+    <div class="card sk reveal"><h3>Data, Web &amp; DevOps</h3><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">DuckDB</span><span class="tag">Firebase</span><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">OpenTelemetry</span></div></div>
+  </div>
+</section>
+
+<section id="achievements" class="wrap">
+  <div class="eyebrow reveal">07 — Achievements</div>
+  <h2 class="reveal">Hackathons &amp; community.</h2>
+  <div class="ach">
+    <div class="card reveal"><div class="yr">2026</div><h3>Agents of SigNoz Hackathon</h3><p>Built AgentWatch for WeMakeDevs × SigNoz: agent-native observability on OpenTelemetry.</p></div>
+    <div class="card reveal"><div class="yr">2025</div><h3>Google Cloud Agentic AI Day</h3><p>Designed and built an agentic AI solution on Google Cloud as part of a team (Hack2skill).</p></div>
+    <div class="card reveal"><div class="yr">2018 — 2022</div><h3>Mentored 50+ students</h3><p>Ran Flutter, Python and web workshops at Developers Club, MIMIT, while earning my B.Tech in ECE (CGPA 8.4).</p></div>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <div class="card contact reveal">
+    <div class="eyebrow">08 — Contact</div>
+    <h2>Let's build something together.</h2>
+    <p class="sub">I'm open to conversations about mobile, real-time systems and AI tooling. The fastest way to reach me is email.</p>
+    <div class="ctas">
+      <a href="mailto:avinashjindal7866@gmail.com" class="btn btn-p">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>avinashjindal7866@gmail.com</a>
+      <a href="https://www.linkedin.com/in/avinash-jindal-25b717189" target="_blank" rel="noopener" class="btn btn-s">LinkedIn</a>
+      <a href="https://github.com/avinashjindal7866" target="_blank" rel="noopener" class="btn btn-s">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Avinash Jindal · Bengaluru, India</span>
+    <span>Built by hand with a little help from AI ✦</span>
+  </div>
+</footer>
+
+<script>
+// nav
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10));
+const links=document.getElementById('links');
+document.getElementById('burger').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// typed roles
+const roles=['Flutter & Android architect','React Native + Go engineer','Real-time market-data systems','AI agents & automation builder','Open-source maker · colabterm'];
+const typed=document.getElementById('typed');
+if(reduce){typed.textContent='> '+roles[0]}else{
+  let r=0,i=0,del=false;
+  (function tick(){
+    const s=roles[r];
+    typed.textContent='> '+s.slice(0,i);
+    if(!del&&i<s.length){i++;setTimeout(tick,55)}
+    else if(!del){del=true;setTimeout(tick,1600)}
+    else if(i>0){i--;setTimeout(tick,25)}
+    else{del=false;r=(r+1)%roles.length;setTimeout(tick,300)}
+  })();
+}
+
+// copy
+document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{
+  navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent='copied';setTimeout(()=>b.textContent='copy',1500)});
+});
+
+// terminal demo
+const lines=[
+  '<span class="c-p">~/my-project</span> $ colabterm host',
+  '<span class="c-d">▸ Hosting Claude Code session on 192.168.0.108:4545</span>',
+  '<span class="c-d">▸ Join code:</span> <span class="c-y">146882</span>',
+  '<span class="c-d">▸ Waiting for teammates…</span>',
+  '',
+  '<span class="c-b">●</span> <span class="c-v">priya</span> joined as viewer',
+  '<span class="c-b">●</span> <span class="c-v">rahul</span> joined as viewer',
+  '',
+  '<span class="c-p">driver: avinash</span> <span class="c-d">› fix the failing watchlist test</span>',
+  '<span class="c-d">  Claude is reading src/watchlist…</span>',
+  '<span class="c-d">  ✓ patched 2 files, tests passing</span>',
+  '',
+  '<span class="c-y">⇄</span> <span class="c-v">priya</span> took over as driver <span class="c-d">(F2)</span>',
+  '<span class="c-p">driver: priya</span> <span class="c-d">› now add a snapshot test</span>',
+];
+const tb=document.getElementById('termBody');
+function runTerm(){
+  if(reduce){tb.innerHTML=lines.join('\n');return}
+  tb.innerHTML='';let n=0;
+  (function next(){
+    if(n<lines.length){tb.innerHTML+=(n?'\n':'')+lines[n++];setTimeout(next,n===1?700:420)}
+    else setTimeout(runTerm,4000);
+  })();
+}
+const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){runTerm();tio.disconnect()}},{threshold:.3});
+tio.observe(tb);
+</script>
+</body>
+</html>
